@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield - Cybercrime Victim Recovery Center</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1. LEFT SIDEBAR: Navigation, Stats & Case List -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-shield-halved logo-icon"></i>
+                    <span>ScamShield <span class="accent-text">AI</span></span>
+                </div>
+                <div class="subtitle">Victim Recovery Center</div>
+            </div>
+
+            <!-- Stats Module -->
+            <div class="stats-panel">
+                <div class="panel-title">RECOVERY STATUS</div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-val" id="stat-money">Rs. 0</span>
+                        <span class="stat-lbl">Defrauded Amount</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-val" id="stat-progress">0%</span>
+                        <span class="stat-lbl">Steps Completed</span>
+                    </div>
+                </div>
+                <!-- Golden Hour Tracker -->
+                <div class="golden-hour-tracker">
+                    <div class="tracker-header">
+                        <span>Golden Hour Window</span>
+                        <span class="badge active-badge" id="golden-hour-badge">Urgent</span>
+                    </div>
+                    <div class="tracker-timer" id="golden-hour-timer">24h 00m</div>
+                    <div class="tracker-bar">
+                        <div class="tracker-fill" id="golden-hour-fill" style="width: 100%;"></div>
+                    </div>
+                    <p class="tracker-desc">Reporting to banks within the first 24 hours increases recovery rate by 85%.</p>
+                </div>
+            </div>
+
+            <!-- Saved Cases List -->
+            <div class="sessions-section">
+                <div class="section-header">
+                    <span>SAVED INCIDENTS</span>
+                    <button class="btn-new-chat" id="btn-new-case" title="Record New Incident">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="sessions-list" id="cases-list-container">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="sessions-placeholder">Loading incidents...</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. MAIN HUB: Form, Complaints, Timeline and Chat Advisor -->
+        <main class="chat-hub">
+            <header class="chat-header">
+                <div class="active-persona-info">
+                    <div class="avatar-container" id="current-avatar">
+                        <i class="fa-solid fa-file-shield"></i>
+                    </div>
+                    <div>
+                        <h2 id="chat-title-persona">Victim Complaint Wizard</h2>
+                        <p id="chat-subtitle-desc" class="muted-text">File your incident details to generate recovery emails and Section 91 CrPC SHO applications.</p>
+                    </div>
+                </div>
+                
+                <!-- Main App Tabs -->
+                <div class="app-tabs">
+                    <button class="tab-btn active" data-tab="tab-logger">
+                        <i class="fa-solid fa-pen-to-square"></i> 1. Log Incident
+                    </button>
+                    <button class="tab-btn" data-tab="tab-notices" id="btn-tab-notices" disabled>
+                        <i class="fa-solid fa-file-invoice"></i> 2. Legal Notices
+                    </button>
+                    <button class="tab-btn" data-tab="tab-journey" id="btn-tab-journey" disabled>
+                        <i class="fa-solid fa-route"></i> 3. Recovery Journey
+                    </button>
+                    <button class="tab-btn" data-tab="tab-advisor" id="btn-tab-advisor" disabled>
+                        <i class="fa-solid fa-comments"></i> 4. AI Advisor
+                    </button>
+                </div>
+            </header>
+
+            <!-- Workspace tab contents -->
+            <div class="workspace-viewport">
+                
+                <!-- TAB 1: INCIDENT LOGGER -->
+                <div class="tab-content active" id="tab-logger">
+                    <form id="incident-form" class="wizard-form">
+                        <!-- A: Victim Profile -->
+                        <div class="form-section">
+                            <div class="section-title"><i class="fa-solid fa-user-injured"></i> 1. Victim Information (Confidential)</div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="victim-name">Full Name *</label>
+                                    <input type="text" id="victim-name" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="victim-phone">Mobile Number *</label>
+                                    <input type="tel" id="victim-phone" placeholder="Contact number linked to account" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="victim-email">Email Address *</label>
+                                    <input type="email" id="victim-email" placeholder="Your email address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="victim-bank">Sender Bank Name *</label>
+                                    <input type="text" id="victim-bank" placeholder="Bank from which money was debited" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- B: Suspect Profile (completely optional) -->
+                        <div class="form-section">
+                            <div class="section-title"><i class="fa-solid fa-user-secret"></i> 2. Suspect/Scammer Details <span class="label-optional">(Optional - provide whatever you have)</span></div>
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label for="scammer-name">Alias Name</label>
+                                    <input type="text" id="scammer-name" placeholder="e.g. Officer Smith, Bank Executive">
+                                </div>
+                                <div class="form-group">
+                                    <label for="scammer-phone">Scammer Phone/WhatsApp</label>
+                                    <input type="text" id="scammer-phone" placeholder="e.g. +91 98765 43210">
+                                </div>
+                                <div class="form-group">
+                                    <label for="scammer-upi">Beneficiary UPI ID</label>
+                                    <input type="text" id="scammer-upi" placeholder="e.g. fraud@ybl (auto-resolves bank)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="scammer-bank">Beneficiary Bank Name</label>
+                                    <input type="text" id="scammer-bank" placeholder="e.g. HDFC Bank, ICICI Bank">
+                                </div>
+                                <div class="form-group colspan-2">
+                                    <label for="scammer-link">Phishing Link / Website / Platform</label>
+                                    <input type="url" id="scammer-link" placeholder="e.g. https://scam-site.com, Telegram Channel Link">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- C: Transaction details -->
+                        <div class="form-section">
+                            <div class="section-title"><i class="fa-solid fa-indian-rupee-sign"></i> 3. Transaction Details *</div>
+                            <div class="form-grid-3">
+                                <div class="form-group">
+                                    <label for="amount">Defrauded Amount (INR) *</label>
+                                    <input type="number" id="amount" placeholder="Enter amount defrauded" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txn-id">Transaction Reference ID / UTR *</label>
+                                    <input type="text" id="txn-id" placeholder="Transaction number from SMS/App" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="payment-method">Payment Channel *</label>
+                                    <select id="payment-method">
+                                        <option value="UPI">UPI Transfer (GooglePay/PhonePe/Paytm)</option>
+                                        <option value="Net Banking">Net Banking (IMPS/NEFT/RTGS)</option>
+                                        <option value="Credit Card">Credit Card Transaction</option>
+                                        <option value="Debit Card">Debit Card Transaction</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txn-date">Transaction Date *</label>
+                                    <input type="date" id="txn-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="txn-time">Transaction Time *</label>
+                                    <input type="time" id="txn-time" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- D: Description narrative -->
+                        <div class="form-section">
+                            <div class="section-title"><i class="fa-solid fa-quote-left"></i> 4. Incident Narrative (What happened?)</div>
+                            <div class="form-group">
+                                <textarea id="story" placeholder="Describe the incident details (e.g. 'I received a message on Telegram offering parts jobs, then they asked me to deposit funds...', or 'They called pretending to freeze my electricity connection...')" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-submit-wizard" id="btn-save-case">
+                                <i class="fa-solid fa-file-shield"></i> Compile Legal Recovery Files
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 2: GENERATED NOTICES -->
+                <div class="tab-content" id="tab-notices">
+                    <div class="notices-workspace">
+                        <div class="notices-sidebar">
+                            <button class="notice-menu-btn active" data-notice="doc-police">
+                                <i class="fa-solid fa-building-shield"></i> Police SHO Petition (CrPC 91)
+                            </button>
+                            <button class="notice-menu-btn" data-notice="doc-sender-bank">
+                                <i class="fa-solid fa-paper-plane"></i> Email: Your Bank
+                            </button>
+                            <button class="notice-menu-btn" data-notice="doc-receiver-bank">
+                                <i class="fa-solid fa-hand-holding-dollar"></i> Email: Scammer Bank
+                            </button>
+                            <button class="notice-menu-btn" data-notice="doc-portal">
+                                <i class="fa-solid fa-globe"></i> Cyber Portal Copy
+                            </button>
+                        </div>
+                        <div class="notice-viewer-pane">
+                            <!-- Document: Police SHO Petition -->
+                            <div class="notice-doc active" id="doc-police">
+                                <div class="doc-header-strip">
+                                    <h4>POLICE CELL COMPLAINT PETITION (Section 91 CrPC notice request)</h4>
+                                    <button class="btn-copy" onclick="copyDocument('pre-police')"><i class="fa-regular fa-copy"></i> Copy Draft</button>
+                                </div>
+                                <div class="doc-body-box">
+                                    <pre id="pre-police">Loading...</pre>
+                                </div>
+                            </div>
+                            
+                            <!-- Document: Email to Sender Bank -->
+                            <div class="notice-doc" id="doc-sender-bank">
+                                <div class="doc-header-strip">
+                                    <h4>URGENT DISPUTE EMAIL TO SENDER BANK</h4>
+                                    <button class="btn-copy" onclick="copyDocument('pre-sender-bank')"><i class="fa-regular fa-copy"></i> Copy Draft</button>
+                                </div>
+                                <div class="doc-body-box">
+                                    <pre id="pre-sender-bank">Loading...</pre>
+                                </div>
+                            </div>
+                            
+                            <!-- Document: Email to Receiver Bank -->
+                            <div class="notice-doc" id="doc-receiver-bank">
+                                <div class="doc-header-strip">
+                                    <h4>URGENT LIEN/FREEZE EMAIL TO SUSPECT BENEFICIARY BANK</h4>
+                                    <button class="btn-copy" onclick="copyDocument('pre-receiver-bank')"><i class="fa-regular fa-copy"></i> Copy Draft</button>
+                                </div>
+                                <div class="doc-body-box">
+                                    <pre id="pre-receiver-bank">Loading...</pre>
+                                </div>
+                            </div>
+                            
+                            <!-- Document: Cybercrime Portal Copy -->
+                            <div class="notice-doc" id="doc-portal">
+                                <div class="doc-header-strip">
+                                    <h4>CYBER PORTAL CHRONOLOGICAL SUMMARY</h4>
+                                    <button class="btn-copy" onclick="copyDocument('pre-portal')"><i class="fa-regular fa-copy"></i> Copy Draft</button>
+                                </div>
+                                <div class="doc-body-box">
+                                    <pre id="pre-portal">Loading...</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: RECOVERY JOURNEY -->
+                <div class="tab-content" id="tab-journey">
+                    <div class="timeline-container">
+                        <div class="timeline-intro">
+                            <h3><i class="fa-solid fa-route"></i> Your Scam Recovery Roadmap</h3>
+                            <p>Follow these steps strictly to maximize the chances of retrieving/freezing your defrauded funds. Update your progress by checking the steps below.</p>
+                        </div>
+                        
+                        <div class="timeline-flow" id="recovery-timeline-flow">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: AI RECOVERY ADVISOR CHAT -->
+                <div class="tab-content" id="tab-advisor">
+                    <div class="advisor-chat-wrapper">
+                        <!-- Chat Message Panel -->
+                        <div class="advisor-chat-messages" id="advisor-messages-container">
+                            <div class="chat-placeholder">
+                                <i class="fa-solid fa-user-doctor placeholder-icon"></i>
+                                <h3>AI Cybercrime Advisor Support</h3>
+                                <p>Ask any questions about financial fraud, Section 91 CrPC notices, MHA helpline 1930, or legal recovery paths. Our AI advisor is ready to guide and counsel you.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Suggestion Chips -->
+                        <div class="suggestion-chips-container">
+                            <span class="chip" onclick="askAdvisor('Will I get my money back?')">Will I get my money back?</span>
+                            <span class="chip" onclick="askAdvisor('What is Section 91 CrPC?')">What is Section 91 CrPC?</span>
+                            <span class="chip" onclick="askAdvisor('What is helpline 1930?')">What is helpline 1930?</span>
+                            <span class="chip" onclick="askAdvisor('Scammer is threatening me with arrest. Help!')">Scammer is threatening me. Help!</span>
+                        </div>
+                        
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="advisor-typing-indicator" style="display: none;">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="typing-text">ScamShield AI is writing advice...</span>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <div class="advisor-input-box">
+                            <form id="advisor-input-form" class="input-form">
+                                <textarea id="advisor-user-input" placeholder="Type your query (e.g. 'How do I freeze the account?')..." rows="1" required></textarea>
+                                <button type="submit" class="btn-send" id="btn-send-advisor">
+                                    <span>Send</span>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- 3. RIGHT SIDEBAR: Action Panel -->
+        <section class="control-deck">
+            <!-- Quick Actions -->
+            <div class="deck-card emergency-deck-card">
+                <div class="deck-card-header">
+                    <i class="fa-solid fa-phone-volume" style="color: var(--accent-red)"></i>
+                    <h3>Emergency Help Desk</h3>
+                </div>
+                <div class="deck-card-body">
+                    <div class="emergency-number">
+                        <span class="lbl">MHA cybercrime helpline</span>
+                        <span class="num"><i class="fa-solid fa-phone"></i> 1930</span>
+                    </div>
+                    <p class="card-desc">Call immediately to report the transaction. Cyber police will coordinate with the bank nodal officers to freeze transactions in real-time.</p>
+                    <a href="https://cybercrime.gov.in" target="_blank" class="btn-secondary btn-full text-center link-button">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Official MHA Portal
+                    </a>
+                </div>
+            </div>
+
+            <!-- Export Actions -->
+            <div class="deck-card export-deck-card" id="export-controls-card" style="display: none;">
+                <div class="deck-card-header">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <h3>Recovery Dossier</h3>
+                </div>
+                <div class="deck-card-body">
+                    <p class="card-desc">Download a text file package containing your police petition and bank alert email drafts.</p>
+                    <button class="btn-accent btn-full" id="btn-download-dossier">
+                        <i class="fa-solid fa-download"></i> Download Complaint Dossier
+                    </button>
+                    
+                    <button class="btn-danger btn-full" id="btn-delete-case" style="margin-top: 10px;">
+                        <i class="fa-solid fa-trash-can"></i> Clear Case Record
+                    </button>
+                </div>
+            </div>
+            
+            <div class="deck-card help-tips-card">
+                <div class="deck-card-header">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <h3>Legal Context (CrPC 91)</h3>
+                </div>
+                <div class="deck-card-body">
+                    <p class="card-desc">Under <strong>Section 91 of the Code of Criminal Procedure (CrPC)</strong>, police officers are empowered to issue written requests to bank nodal officers to:
+                    <br><br>
+                    • Stop debit operations on suspicious beneficiary accounts.
+                    <br>
+                    • Demand suspect KYC documentation (Aadhaar, PAN).
+                    <br><br>
+                    Submit the generated Police SHO Petition at your nearest Cyber Cell to prompt this investigation request.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+<script src="app.js"></script>
+</html>

@@ -1,0 +1,1105 @@
+/* ----------------------------------------------------
+   DESIGN SYSTEM & VARIABLES
+------------------------------------------------------- */
+:root {
+    /* Harmonious Dark Mode Palette (Victim Assistance Theme) */
+    --bg-darker: hsl(222, 28%, 6%);
+    --bg-dark: hsl(222, 24%, 9%);
+    --bg-card: hsla(222, 24%, 14%, 0.75);
+    --bg-card-hover: hsla(222, 24%, 18%, 0.85);
+    
+    --border-color: hsla(222, 20%, 25%, 0.4);
+    --border-color-active: hsla(195, 85%, 50%, 0.6);
+    
+    /* Neon Accents for Calm/Security Theme */
+    --accent-blue: hsl(195, 85%, 50%);
+    --accent-blue-glow: hsla(195, 85%, 50%, 0.3);
+    
+    --accent-teal: hsl(170, 80%, 45%);
+    --accent-teal-glow: hsla(170, 80%, 45%, 0.25);
+    
+    --accent-red: hsl(355, 85%, 55%);
+    --accent-red-glow: hsla(355, 85%, 55%, 0.35);
+
+    --accent-green: hsl(145, 80%, 45%);
+    --accent-green-glow: hsla(145, 80%, 45%, 0.25);
+
+    /* Text Colors */
+    --text-primary: hsl(210, 20%, 96%);
+    --text-secondary: hsl(215, 16%, 72%);
+    --text-muted: hsl(218, 12%, 48%);
+    --text-inverse: hsl(222, 28%, 6%);
+    
+    /* Gradients */
+    --grad-primary: linear-gradient(135deg, var(--accent-blue), var(--accent-teal));
+    --grad-sidebar: linear-gradient(180deg, hsl(222, 28%, 7%), hsl(222, 28%, 4%));
+    
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ----------------------------------------------------
+   BASE STYLES & RESET
+------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-darker);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    height: 100vh;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: hsla(222, 20%, 30%, 0.5);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: hsla(222, 20%, 45%, 0.7);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ----------------------------------------------------
+   LAYOUT WRAPPER
+------------------------------------------------------- */
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 320px;
+    height: 100vh;
+    width: 100vw;
+}
+
+@media (max-width: 1200px) {
+    .app-container {
+        grid-template-columns: 250px 1fr 280px;
+    }
+}
+
+/* ----------------------------------------------------
+   1. LEFT SIDEBAR
+------------------------------------------------------- */
+.sidebar {
+    background: var(--grad-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.sidebar-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.logo-icon {
+    color: var(--accent-blue);
+    filter: drop-shadow(0 0 8px var(--accent-blue));
+}
+
+.accent-text {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar-header .subtitle {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    margin-left: 2px;
+}
+
+/* Stats / Metrics Panel */
+.stats-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+}
+
+.panel-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    background: hsla(222, 20%, 8%, 0.5);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid hsla(222, 20%, 20%, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.stat-val {
+    display: block;
+    font-size: 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.stat-lbl {
+    font-size: 9px;
+    color: var(--text-secondary);
+    display: block;
+    margin-top: 2px;
+}
+
+/* Golden Hour Timer widget */
+.golden-hour-tracker {
+    background: hsla(222, 20%, 5%, 0.4);
+    border: 1px solid hsla(222, 20%, 20%, 0.5);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.tracker-timer {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent-red);
+    margin: 6px 0;
+    text-shadow: 0 0 10px var(--accent-red-glow);
+}
+
+.tracker-bar {
+    background: hsla(222, 20%, 20%, 0.5);
+    height: 6px;
+    border-radius: 3px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.tracker-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-blue));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.tracker-desc {
+    font-size: 9px;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* Incident list */
+.sessions-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.sessions-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.btn-new-chat {
+    background: var(--grad-primary);
+    border: none;
+    border-radius: 6px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 12px;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    box-shadow: 0 0 10px var(--accent-blue-glow);
+}
+
+.btn-new-chat:hover {
+    transform: scale(1.1);
+}
+
+.sessions-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+}
+
+.sessions-placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 12px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.session-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.session-item:hover {
+    background: var(--bg-card-hover);
+    transform: translateX(3px);
+}
+
+.session-item.active {
+    background: hsla(195, 85%, 50%, 0.08);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.session-icon {
+    font-size: 14px;
+    color: var(--accent-blue);
+    background: hsla(195, 85%, 50%, 0.1);
+    height: 32px;
+    width: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.session-item.active .session-icon {
+    background: var(--accent-blue);
+    color: var(--text-inverse);
+}
+
+.session-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.session-meta {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ----------------------------------------------------
+   2. MAIN HUB (COMPLAINT WORKSPACE)
+------------------------------------------------------- */
+.chat-hub {
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-right: 1px solid var(--border-color);
+    min-width: 0;
+}
+
+.chat-header {
+    background: hsla(222, 24%, 9%, 0.85);
+    border-bottom: 1px solid var(--border-color);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(12px);
+    z-index: 10;
+    gap: 16px;
+}
+
+.active-persona-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.avatar-container {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background: var(--grad-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--text-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.active-persona-info h2 {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.active-persona-info p {
+    font-size: 11px;
+}
+
+/* Tabs Bar */
+.app-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.tab-btn {
+    background: hsla(222, 20%, 20%, 0.4);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.tab-btn:hover:not(:disabled) {
+    background: hsla(222, 20%, 25%, 0.6);
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: var(--text-inverse);
+    box-shadow: 0 0 10px var(--accent-blue-glow);
+}
+
+.tab-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Viewport for tab contents */
+.workspace-viewport {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-content {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+/* ----------------------------------------------------
+   TAB 1: INCIDENT LOGGER FORM
+------------------------------------------------------- */
+.wizard-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid hsla(222, 20%, 25%, 0.4);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label-optional {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-weight: 400;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.colspan-2 {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    background: hsla(222, 20%, 8%, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 10px 12px;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 13px;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-blue-glow);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: var(--grad-primary);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    padding: 14px 28px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px var(--accent-blue-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(195, 85, 50, 0.4);
+}
+
+.btn-submit-wizard {
+    width: 100%;
+    justify-content: center;
+}
+
+/* ----------------------------------------------------
+   TAB 2: GENERATED COMPLAINT FILES
+------------------------------------------------------- */
+.notices-workspace {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    height: 100%;
+}
+
+.notices-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notice-menu-btn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+}
+
+.notice-menu-btn:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+}
+
+.notice-menu-btn.active {
+    background: hsla(195, 85%, 50%, 0.1);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.notice-viewer-pane {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.notice-doc {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+
+.notice-doc.active {
+    display: flex;
+}
+
+.doc-header-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.doc-header-strip h4 {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.doc-body-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: hsla(222, 20%, 5%, 0.45);
+}
+
+.doc-body-box pre {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.btn-copy {
+    background: hsla(222, 20%, 20%, 0.5);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition-smooth);
+}
+
+.btn-copy:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+/* ----------------------------------------------------
+   TAB 3: RECOVERY TIMELINE
+------------------------------------------------------- */
+.timeline-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.timeline-intro {
+    margin-bottom: 24px;
+}
+
+.timeline-intro h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.timeline-intro p {
+    color: var(--text-secondary);
+    font-size: 12.5px;
+}
+
+.timeline-flow {
+    position: relative;
+    padding-left: 32px;
+}
+
+.timeline-flow::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.timeline-step {
+    position: relative;
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+.timeline-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-node {
+    position: absolute;
+    left: -32px;
+    top: 2px;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: var(--bg-darker);
+    border: 2px solid var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: var(--text-muted);
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.timeline-step.completed .step-node {
+    border-color: var(--accent-green);
+    background: var(--accent-green);
+    color: var(--text-inverse);
+    box-shadow: 0 0 10px var(--accent-green-glow);
+}
+
+.step-content {
+    background: hsla(222, 20%, 8%, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-smooth);
+}
+
+.timeline-step.completed .step-content {
+    border-color: hsla(145, 80%, 45%, 0.3);
+    background: hsla(145, 80%, 45%, 0.03);
+}
+
+.step-text {
+    flex: 1;
+    min-width: 0;
+    margin-right: 16px;
+}
+
+.step-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.step-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* Custom checkbox wrapper */
+.step-checkbox-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 6px;
+    height: 28px;
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: var(--transition-smooth);
+}
+
+.step-checkbox-btn:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.timeline-step.completed .step-checkbox-btn {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    background: hsla(145, 80%, 45%, 0.1);
+}
+
+/* ----------------------------------------------------
+   3. RIGHT SIDE PANEL STYLE
+------------------------------------------------------- */
+.control-deck {
+    background: var(--bg-darker);
+    border-left: 1px solid var(--border-color);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.deck-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.deck-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid hsla(222, 20%, 25%, 0.3);
+    padding-bottom: 10px;
+}
+
+.deck-card-header i {
+    font-size: 16px;
+}
+
+.deck-card-header h3 {
+    font-size: 13.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    line-height: 1.45;
+}
+
+/* Emergency Number Board */
+.emergency-number {
+    background: hsla(355, 85%, 55%, 0.1);
+    border: 1px solid hsla(355, 85%, 55%, 0.25);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.emergency-number .lbl {
+    display: block;
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.emergency-number .num {
+    display: block;
+    font-size: 26px;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: var(--accent-red);
+    margin-top: 4px;
+    text-shadow: 0 0 10px var(--accent-red-glow);
+}
+
+.link-button {
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Deck Cards Controls */
+.btn-accent {
+    background: var(--accent-blue);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+    box-shadow: var(--accent-blue-glow);
+}
+
+.btn-accent:hover {
+    background: var(--text-primary);
+    box-shadow: 0 0 15px var(--accent-blue-glow);
+}
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid hsla(355, 85%, 55%, 0.4);
+    color: var(--accent-red);
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.btn-danger:hover {
+    background: hsla(355, 85%, 55%, 0.1);
+    border-color: var(--accent-red);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 12px;
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background: hsla(222, 20%, 20%, 0.3);
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ----------------------------------------------------
+   TAB 4: AI ADVISOR CHAT STYLES
+------------------------------------------------------- */
+.advisor-chat-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+}
+
+.advisor-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: hsla(222, 20%, 5%, 0.45);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    min-height: 250px;
+    max-height: 480px;
+}
+
+/* Suggestion Chips styling */
+.suggestion-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.chip {
+    background: hsla(195, 85%, 50%, 0.08);
+    border: 1px solid hsla(195, 85%, 50%, 0.25);
+    color: var(--text-secondary);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.chip:hover {
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: var(--text-inverse);
+    transform: translateY(-1px);
+}
+
+/* Advisor Input box styling */
+.advisor-input-box {
+    background: transparent;
+}
+
+.advisor-input-box textarea {
+    min-height: 48px;
+}
+
+/* Custom advisor message bubble */
+.message-wrapper.advisor-msg {
+    justify-content: flex-start;
+}
+
+.message-wrapper.advisor-msg .message-bubble {
+    background: linear-gradient(135deg, hsla(195, 85%, 35%, 0.25), hsla(170, 80%, 35%, 0.2));
+    border: 1px solid hsla(195, 85%, 50%, 0.3);
+    color: var(--text-primary);
+    border-top-left-radius: 2px;
+    box-shadow: 0 4px 12px hsla(195, 85%, 50%, 0.05);
+}
+
+.message-wrapper.user-msg {
+    justify-content: flex-end;
+}
+
+.message-wrapper.user-msg .message-bubble {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-top-right-radius: 2px;
+}
+
+.message-wrapper.user-msg .message-role {
+    color: var(--text-muted);
+}
+
+.message-wrapper.advisor-msg .message-role {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+

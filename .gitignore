@@ -1,0 +1,22 @@
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+chatbot/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Credentials & Local Data
+.env
+db.json
+
+# IDE Caches
+.vscode/
+.idea/
+.gemini/
+*~
+*.log
